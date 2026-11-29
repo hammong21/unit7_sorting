@@ -28,7 +28,20 @@ def bubble_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    # Make a shallow copy of the list
+    arr = lst[:]
+    n = len(arr)
+
+    # iteratively place the largest remaining element at the end
+    for i in range(n):
+        swapped = False                     # keep track of whether we made a swap
+        for j in range(0, n - i - 1):       # last i elements are already sorted
+            if arr[j] > arr[j + 1]:         # compare items
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]  # swap
+                swapped = True
+        if not swapped:                     # list is already sorted → stop early
+            break
+    return arr
 
 
 def merge_sort(lst):
@@ -45,7 +58,16 @@ def merge_sort(lst):
     - Add meaningful comments.
 
     """
-    pass
+    
+    if len(lst) <= 1:
+        return lst[:]
+
+    mid = len(lst) // 2
+    left_sorted = merge_sort(lst[:mid])   # sort left half
+    right_sorted = merge_sort(lst[mid:])   # sort right half
+
+    # Combine the two sorted halves
+    return merge(left_sorted, right_sorted)
 
 
 def merge(left, right):
@@ -60,7 +82,23 @@ def merge(left, right):
     - Return the merged sorted list.
     - Add meaningful comments.
     """
-    pass
+
+    merged = []
+    i = j = 0
+
+    while i < len(left) and j < len(right):
+        if left[i] <= right[j]:         
+            merged.append(left[i])
+            i += 1
+        else:
+            merged.append(right[j])
+            j += 1
+
+    # Append any leftovers from either list
+    merged.extend(left[i:])
+    merged.extend(right[j:])
+    return merged
+
 
 
 def main():
@@ -77,8 +115,17 @@ def main():
     # 4. Sort the same list using Merge Sort.
     # 5. Clearly label and display all results.
 
-    print("\n=== DATASET #1 ===")
-    print("TODO: Create an unsorted dataset and test both sorting algorithms.")
+    print("\n=== DATASET #1 ===\n")
+
+    dataset1 = [42, 7, 19, 3, 81, 14, 55]      # values, unsorted
+    print("Dataset 1 Start: ", dataset1)
+
+    bubble_sorted = bubble_sort(dataset1)
+    print("Bubble Sort :", bubble_sorted)
+
+    merge_sorted = merge_sort(dataset1)
+    print("Merge Sort  :", merge_sorted)
+
 
     # ===============================
     # TODO (Student): DATASET #2
@@ -90,8 +137,15 @@ def main():
     # 3. Sort using both algorithms.
     # 4. Compare the results.
 
-    print("\n=== DATASET #2 ===")
-    print("TODO: Create a second dataset and compare sorting results.")
+    print("\n=== DATASET #2 ===\n")
+
+    dataset2 = [12, 5, 23, 5, 18, 30, 2, 11]   # includes duplicates
+
+    print("Dataset 2 Start: ", dataset2)
+
+    print("Bubble Sort :", bubble_sort(dataset2))
+    print("Merge Sort  :", merge_sort(dataset2))
+
 
     # ===============================
     # TODO (Student): EDGE CASES
@@ -109,9 +163,20 @@ def main():
     # Explain what happens in each case.
 
     print("\n=== EDGE CASE TESTS ===")
-    print("TODO: Demonstrate and explain edge cases.")
 
+    edge_cases = {
+        "empty list": [],
+        "already sorted": [1, 2, 3, 4, 5],
+        "reverse sorted": [9, 8, 7, 6, 5],
+        "single element": [42],
+        "duplicates": [4, 2, 4, 2, 4]
+    }
 
+    for name, lst in edge_cases.items():
+        print(f"\n{name.title()}:")
+        print("  Original :", lst)
+        print("  Bubble :", bubble_sort(lst))
+        print("  Merge  :", merge_sort(lst))
 
 
 if __name__ == "__main__":
